@@ -1,0 +1,8 @@
+{
+  "name": "vestpay-frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes serve@14.2.5 ."
+  }
+}

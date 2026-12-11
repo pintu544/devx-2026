@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>VestPay · Payroll schedule</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span>VestPay</div>
+      <div class="topbar-actions">
+        <span class="network">Cardano preprod</span>
+        <button id="wallet-toggle" type="button" aria-expanded="false" aria-controls="wallet-picker">Connect wallet</button>
+      </div>
+    </div>
+    <div class="shell wallet">
+      <form id="wallet-picker" aria-label="Wallet connection" hidden>
+        <div class="field">
+          <label for="wallet-provider">CIP-30 wallet</label>
+          <select id="wallet-provider" name="wallet" required></select>
+        </div>
+        <button id="wallet-connect" type="submit">Connect selected wallet</button>
+      </form>
+      <p class="hint" id="wallet-status" role="status"></p>
+      <code id="wallet-address" hidden></code>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="intro">
+      <h1>Compose a payroll stream</h1>
+      <p>Release ADA to a beneficiary over a milestone’s vesting window.</p>
+    </div>
+
+    <div class="workspace">
+      <form class="panel schedule" id="schedule" aria-labelledby="schedule-heading" autocomplete="off">
+        <h2 id="schedule-heading">Schedule</h2>
+        <div class="field">
+          <label for="beneficiary">Beneficiary</label>
+          <input id="beneficiary" name="beneficiary" required aria-describedby="credential-hint" autocapitalize="none" spellcheck="false" placeholder="addr_test1… or payment key hash">
+        </div>
+        <div class="field">
+          <label for="locker">Locker</label>
+          <input id="locker" name="locker" required aria-describedby="credential-hint" autocapitalize="none" spellcheck="false" placeholder="addr_test1… or payment key hash">
+        </div>
+        <p class="hint credentials-hint" id="credential-hint">Use a testnet payment address or a 56-character payment key hash.</p>
+
+        <div class="field">
+          <label for="amount">Total amount</label>
+          <div class="amount-input">
+            <input id="amount" name="amount" required inputmode="decimal" aria-describedby="amount-unit" placeholder="0.00">
+            <span id="amount-unit">ADA</span>
+          </div>
+        </div>
+
+        <fieldset>
+          <legend>Vesting window <span class="hint">(UTC)</span></legend>
+          <div class="date-fields">
+            <div class="field">
+              <label for="start">Start</label>
+              <input id="start" name="start" type="datetime-local" min="1970-01-01T00:00" required>
+            </div>
+            <div class="field">
+              <label for="end">End</label>
+              <input id="end" name="end" type="datetime-local" min="1970-01-01T00:00" required>
+            </div>
+            <div class="field recovery-field">
+              <label for="recovery">Recovery</label>
+              <input id="recovery" name="recovery" type="datetime-local" min="1970-01-01T00:00" aria-describedby="recovery-hint" required>
+            </div>
+          </div>
+          <p class="hint" id="recovery-hint">Enter UTC dates to the minute. After recovery, the locker can withdraw the remaining ADA.</p>
+        </fieldset>
+        <button class="primary" type="submit">Preview schedule</button>
+      </form>
+
+      <section class="panel preview" aria-labelledby="preview-heading">
+        <div class="section-heading">
+          <h2 id="preview-heading" tabindex="-1">Claimable now</h2>
+          <span class="state" id="stream-state">Awaiting schedule</span>
+        </div>
+        <div class="claimable"><span id="claimable">—</span> <span class="claimable-unit">ADA</span></div>
+        <p class="hint" id="total">Enter the schedule details to see an estimate.</p>
+
+        <div class="timeline" id="timeline" hidden>
+          <div class="timeline-header">
+            <label for="progress">Vesting progress</label>
+            <span id="percent"></span>
+          </div>
+          <progress id="progress" max="10000" value="0"></progress>
+          <dl class="timeline-dates">
+            <div><dt>Starts</dt><dd><time id="starts-at"></time></dd></div>
+            <div><dt>Fully vested</dt><dd><time id="ends-at"></time></dd></div>
+            <div><dt>Recovery opens after</dt><dd><time id="recovers-at"></time></dd></div>
+          </dl>
+        </div>
+
+        <p class="preview-note">This estimate uses your device clock and the original schedule. Previous claims can reduce the available balance.</p>
+        <p class="visually-hidden" id="preview-status" role="status"></p>
+      </section>
+    </div>
+
+    <section class="handoff" aria-label="Transaction details">
+      <div class="artifact">
+        <h2>Datum preview</h2>
+        <pre id="datum" tabindex="0" aria-label="Schedule datum JSON">Preview a schedule to see its JSON.</pre>
+      </div>
+      <div class="artifact script">
+        <h2>Preprod script address</h2>
+        <code id="script-address">addr_test1wq3dukum8kmu960hemu584wg5mnxwxf3zsege9nkya4ghvg0mmkaq</code>
+        <p class="hint">Derived with ContractsLibrary’s <code>vestingScriptAddress(0)</code> and verified against the compiled validator.</p>
+        <p class="submit-note">This browser app previews schedules. Submitting lock or claim transactions requires off-chain assembly and a Demeter or Blockfrost key in <code>off-chain/.env</code>.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
