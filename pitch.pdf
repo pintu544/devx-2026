@@ -1,0 +1,82 @@
+%PDF-1.4
+1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj
+2 0 obj<</Type/Pages/Kids[4 0 R 6 0 R 8 0 R]/Count 3>>endobj
+3 0 obj<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>endobj
+4 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Resources<</Font<</F1 3 0 R>>>>/Contents 5 0 R>>endobj
+5 0 obj<</Length 811>>stream
+BT /F1 26 Tf 56 760 Td 34 TL
+(VestPay) Tj T*
+/F1 14 Tf
+(Milestone payroll streaming on Cardano) Tj T*
+(Team Tech Bro \(solo\) - DevX Hackathon 2026) Tj T*
+() Tj T*
+(Problem) Tj T*
+(Remote teams and freelancers get paid late or in lump sums.) Tj T*
+(Employers fear paying upfront; contractors fear not being paid.) Tj T*
+() Tj T*
+(Solution) Tj T*
+(Employer locks ADA in a ContractsLibrary linear-vesting UTxO) Tj T*
+(per contractor. Contractor claims the vested portion anytime.) Tj T*
+(Employer recovers unclaimed funds after the recovery time.) Tj T*
+() Tj T*
+(Built with cardano-init + ContractsLibrary) Tj T*
+(Aiken linear-vesting validator, MeshJS off-chain builders,) Tj T*
+(multi-beneficiary schedule composer with exact lovelace splits,) Tj T*
+(claimable-now calculator, CIP-30 wallet frontend.) Tj T*
+ET
+endstream endobj
+6 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Resources<</Font<</F1 3 0 R>>>>/Contents 7 0 R>>endobj
+7 0 obj<</Length 788>>stream
+BT /F1 26 Tf 56 760 Td 34 TL
+(How it works) Tj T*
+/F1 14 Tf
+(1. Compose schedule: beneficiary, amount, start/end/recovery) Tj T*
+(2. Lock ADA at vesting script address with inline datum) Tj T*
+(3. Claim vested portion anytime \(partial or full\)) Tj T*
+(4. Cancel/recover after recovery time \(locker only\)) Tj T*
+() Tj T*
+(Security) Tj T*
+(Datum immutable; continuation must keep same datum and) Tj T*
+(unvested remainder. Instance count preserved \(no merging\).) Tj T*
+(Only listed assets schedule-protected; builders reject) Tj T*
+(underfunding and unprotected surplus by default.) Tj T*
+() Tj T*
+(Verification) Tj T*
+(just build green; on-chain 10 checks; off-chain 38 tests.) Tj T*
+(Preprod script: addr_test1wq3dukum8kmu960hemu584wg5mnxwxf3z) Tj T*
+(sege9nkya4ghvg0mmkaq) Tj T*
+ET
+endstream endobj
+8 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Resources<</Font<</F1 3 0 R>>>>/Contents 9 0 R>>endobj
+9 0 obj<</Length 504>>stream
+BT /F1 26 Tf 56 760 Td 34 TL
+(Market) Tj T*
+/F1 14 Tf
+(Remote payroll and contractor payments, India-first.) Tj T*
+(Fee on schedules created; SaaS for teams paying in ADA/) Tj T*
+(stablecoins. Vesting is a proven primitive \(token launches,) Tj T*
+(grants, payroll\) - VestPay packages it for payroll.) Tj T*
+() Tj T*
+(Roadmap) Tj T*
+(Preprod lock/claim proof, stablecoin bundles, milestone) Tj T*
+(gates, team dashboard, mainnet with audit.) Tj T*
+() Tj T*
+(Repo: github.com/pintu544/devx-2026) Tj T*
+ET
+endstream endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000052 00000 n 
+0000000113 00000 n 
+0000000174 00000 n 
+0000000284 00000 n 
+0000001142 00000 n 
+0000001252 00000 n 
+0000002087 00000 n 
+0000002197 00000 n 
+trailer<</Size 10/Root 1 0 R>>
+startxref
+2748
+%%EOF
