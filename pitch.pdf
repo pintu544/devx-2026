@@ -1,13 +1,23 @@
 %PDF-1.4
-1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj
-2 0 obj<</Type/Pages/Kids[4 0 R 6 0 R 8 0 R]/Count 3>>endobj
-3 0 obj<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>endobj
-4 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Resources<</Font<</F1 3 0 R>>>>/Contents 5 0 R>>endobj
-5 0 obj<</Length 811>>stream
+1 0 obj
+<</Type/Catalog/Pages 2 0 R>>
+endobj
+2 0 obj
+<</Type/Pages/Kids[4 0 R 6 0 R 8 0 R 10 0 R]/Count 4>>
+endobj
+3 0 obj
+<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>
+endobj
+4 0 obj
+<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Resources<</Font<</F1 3 0 R>>>>/Contents 5 0 R>>
+endobj
+5 0 obj
+<</Length 802>>
+stream
 BT /F1 26 Tf 56 760 Td 34 TL
 (VestPay) Tj T*
 /F1 14 Tf
-(Milestone payroll streaming on Cardano) Tj T*
+(Payroll streaming on Cardano) Tj T*
 (Team Tech Bro \(solo\) - DevX Hackathon 2026) Tj T*
 () Tj T*
 (Problem) Tj T*
@@ -24,9 +34,14 @@ BT /F1 26 Tf 56 760 Td 34 TL
 (multi-beneficiary schedule composer with exact lovelace splits,) Tj T*
 (claimable-now calculator, CIP-30 wallet frontend.) Tj T*
 ET
-endstream endobj
-6 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Resources<</Font<</F1 3 0 R>>>>/Contents 7 0 R>>endobj
-7 0 obj<</Length 788>>stream
+endstream
+endobj
+6 0 obj
+<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Resources<</Font<</F1 3 0 R>>>>/Contents 7 0 R>>
+endobj
+7 0 obj
+<</Length 766>>
+stream
 BT /F1 26 Tf 56 760 Td 34 TL
 (How it works) Tj T*
 /F1 14 Tf
@@ -34,21 +49,46 @@ BT /F1 26 Tf 56 760 Td 34 TL
 (2. Lock ADA at vesting script address with inline datum) Tj T*
 (3. Claim vested portion anytime \(partial or full\)) Tj T*
 (4. Cancel/recover after recovery time \(locker only\)) Tj T*
+(Run lock and claim via the off-chain script preprod-demo.ts.) Tj T*
+(The hosted frontend composes and previews schedules) Tj T*
+(and connects to a CIP-30 wallet.) Tj T*
 () Tj T*
 (Security) Tj T*
 (Datum immutable; continuation must keep same datum and) Tj T*
 (unvested remainder. Instance count preserved \(no merging\).) Tj T*
 (Only listed assets schedule-protected; builders reject) Tj T*
 (underfunding and unprotected surplus by default.) Tj T*
-() Tj T*
+ET
+endstream
+endobj
+8 0 obj
+<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Resources<</Font<</F1 3 0 R>>>>/Contents 9 0 R>>
+endobj
+9 0 obj
+<</Length 533>>
+stream
+BT /F1 26 Tf 56 760 Td 34 TL
 (Verification) Tj T*
+/F1 14 Tf
 (just build green; on-chain 10 checks; off-chain 38 tests.) Tj T*
 (Preprod script: addr_test1wq3dukum8kmu960hemu584wg5mnxwxf3z) Tj T*
 (sege9nkya4ghvg0mmkaq) Tj T*
+() Tj T*
+(Verified on Cardano preprod) Tj T*
+(Lock transaction \(2 tADA locked\):) Tj T*
+(3e9e2809306495d0a437b1458dbe53adc6db8fcc3c37db567f101c97045c218a) Tj T*
+(Partial claim transaction:) Tj T*
+(ff3eea00d112e2ca9cd7d7f4fca527ce0a4175ee36ddaf198909be32b8787202) Tj T*
+(The remainder stayed locked.) Tj T*
 ET
-endstream endobj
-8 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Resources<</Font<</F1 3 0 R>>>>/Contents 9 0 R>>endobj
-9 0 obj<</Length 504>>stream
+endstream
+endobj
+10 0 obj
+<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Resources<</Font<</F1 3 0 R>>>>/Contents 11 0 R>>
+endobj
+11 0 obj
+<</Length 525>>
+stream
 BT /F1 26 Tf 56 760 Td 34 TL
 (Market) Tj T*
 /F1 14 Tf
@@ -58,25 +98,30 @@ BT /F1 26 Tf 56 760 Td 34 TL
 (grants, payroll\) - VestPay packages it for payroll.) Tj T*
 () Tj T*
 (Roadmap) Tj T*
-(Preprod lock/claim proof, stablecoin bundles, milestone) Tj T*
-(gates, team dashboard, mainnet with audit.) Tj T*
+(Stablecoin bundles, milestone gates, team dashboard,) Tj T*
+(mainnet with audit.) Tj T*
 () Tj T*
 (Repo: github.com/pintu544/devx-2026) Tj T*
+(Live: https://vestpay-devx.vercel.app) Tj T*
 ET
-endstream endobj
+endstream
+endobj
 xref
-0 10
+0 12
 0000000000 65535 f 
 0000000009 00000 n 
-0000000052 00000 n 
-0000000113 00000 n 
-0000000174 00000 n 
-0000000284 00000 n 
-0000001142 00000 n 
-0000001252 00000 n 
-0000002087 00000 n 
-0000002197 00000 n 
-trailer<</Size 10/Root 1 0 R>>
+0000000054 00000 n 
+0000000124 00000 n 
+0000000187 00000 n 
+0000000299 00000 n 
+0000001149 00000 n 
+0000001261 00000 n 
+0000002075 00000 n 
+0000002187 00000 n 
+0000002768 00000 n 
+0000002882 00000 n 
+trailer
+<</Size 12/Root 1 0 R>>
 startxref
-2748
+3456
 %%EOF

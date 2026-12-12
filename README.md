@@ -1,6 +1,6 @@
 # VestPay
 
-VestPay composes milestone payroll as ADA streams on Cardano. A beneficiary can claim as the stream vests. The locker can recover the remaining ADA after the recovery time. The protocol uses ContractsLibrary linear vesting. [VestPay protocol specification](spec/vestpay.md)
+VestPay composes payroll as ADA streams on Cardano. A beneficiary can claim as the stream vests. The locker can recover the remaining ADA after the recovery time. The protocol uses ContractsLibrary linear vesting. [VestPay protocol specification](spec/vestpay.md)
 
 ## Run VestPay
 
@@ -13,7 +13,7 @@ npm --prefix frontend run dev
 
 Open the local URL printed by the frontend command, normally `http://localhost:3000`. Enter a beneficiary and locker, an ADA amount, and start, end and recovery dates in UTC. The preview shows cumulative claimable ADA, the timeline and datum JSON. A CIP-30 browser wallet can display its payment address. The preview uses no provider keys and submits no transactions.
 
-`just test` runs the full scaffold suite and requires Yaci DevKit for the integration target. The component test commands above run without a devnet.
+`just test` runs the full scaffold suite and requires Yaci DevKit for the integration target. Without a devnet, the component test commands above pass 10 on-chain checks and 38 off-chain tests, with 1 integration test skipped.
 
 The off-chain package exports `createSchedule`, `claimableAt`, `composeSchedules`, `buildLockParts`, `buildClaimParts` and `buildCancelParts`. Each split row supplies the same `totalLovelace`, its own schedule terms, and a `percent` such as `"33.33"`. MeshJS transaction assembly, signing and submission require a chain provider and a funded wallet. Use the root [`.env.example`](.env.example) as a variable reference. Set `CARDANO_NETWORK=preprod` in the shared `.env` for a preprod run. Keep your Demeter or Blockfrost key in `off-chain/.env.local` or `off-chain/.env`, and configure the corresponding provider in the transaction caller.
 
@@ -59,7 +59,7 @@ just clean    # Remove build artifacts
 
 `build`, `test`, and `clean` run from the top level. Some components also expose a long-running `dev` — a watch mode, a local devnet, or a REPL. Not every component has one (it's optional), so check with `just -f <dir>/Justfile --list` and run it directly, e.g. `just -f <dir>/Justfile dev`.
 
-When a component provisions a local devnet, its `dev` writes the connection details into `.env` and the off-chain component connects to it automatically; with no local devnet it falls back to Demeter's Blockfrost-compatible API (needs `DEMETER_API_KEY`). You never wire this by hand — it follows the presence of `INDEXER_URL` in `.env`.
+When a component provisions a local devnet, its `dev` writes the connection details into `.env` and the off-chain component connects to it automatically via `INDEXER_URL`. For public preprod runs, `preprod-demo.ts` uses the Demeter Blockfrost port when `DEMETER_API_KEY` is set and key-free Koios preprod otherwise.
 
 ## On-chain: Aiken
 
@@ -79,19 +79,7 @@ just build-off-chain
 just test-off-chain
 ```
 
-## contracts-library (beta)
-
-The gift card is gated by a **Settings** instance from IOG's [contracts-library](https://github.com/input-output-hk/contracts-library): while its `pause_protocol` flag is `true`, no gift card can be redeemed. The Settings validator ships precompiled in `@contracts-library/meshjs`, so it isn't in `blueprint/plutus.json`. Drive it from the off-chain component, launching Settings before creating any gift card:
-
-```bash
-just -f off-chain/Justfile settings-init          # launch Settings (unpaused); saves settings.json
-just -f off-chain/Justfile create <name> <lovelace>
-just -f off-chain/Justfile pause                  # redeeming now fails
-just -f off-chain/Justfile unpause
-just -f off-chain/Justfile redeem <create-tx-hash>
-```
-
-The library is pre-release and not audited: its behavior and script hashes may change between v0.x versions.
+The gift-card and Settings validators are cardano-init scaffold extras. VestPay uses the linear vesting validator.
 
 ## Devnet: Yaci DevKit
 
@@ -103,9 +91,10 @@ just test-integration
 
 ## Network
 
-The active network is controlled by a single variable — `CARDANO_NETWORK` in [`.env`](.env) — which every component reads at runtime. This project is generated for **preview**:
+VestPay was deployed and verified on Cardano preprod. Use this network setting in the shared [`.env`](.env) for the verified deployment.
 
 ```bash
-CARDANO_NETWORK=preview
+CARDANO_NETWORK=preprod
 ```
-To target a different network, edit that one line to `preview`, `preprod`, or `mainnet` and re-run your component's `just` task. The gift-card CLI uses a [Demeter](https://demeter.run) API key for public networks. Set `DEMETER_API_KEY` in `off-chain/.env.local` or `off-chain/.env`.
+
+The preprod demo uses the Demeter Blockfrost port when `DEMETER_API_KEY` is set and key-free Koios preprod otherwise.
