@@ -21,7 +21,7 @@ Hosted frontend: https://vestpay-devx.vercel.app
 
 ## Demo
 
-[demo.mp4](demo.mp4) (81 seconds, captioned, no voiceover) walks through the problem, the hosted frontend composing an example schedule, the datum preview, and the preprod verification below. It is slides plus real frontend screenshots with example payment key hashes (`111…` / `222…`); no new transaction is submitted in the recording. Pitch deck: [pitch.pdf](pitch.pdf).
+[demo.mp4](demo.mp4) (81 seconds, captioned with voice narration) walks through the problem, the hosted frontend composing an example schedule, the datum preview, and the preprod verification below. It is slides plus real frontend screenshots with example payment key hashes (`111…` / `222…`); no new transaction is submitted in the recording. Pitch deck: [pitch.pdf](pitch.pdf).
 
 ## Preprod deployment
 
